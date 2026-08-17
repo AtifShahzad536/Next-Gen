@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gold: #c5a880;
+  --color-brand-goldLight: #e2d5c3;
+  --color-brand-goldDark: #9b7f58;
+  --color-brand-bgDark: #080808;
+  --color-brand-bgCard: #141414;
+  --color-brand-textLight: #f5f5f5;
+  --color-brand-textMuted: #a0a0a0;
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-bgDark);
+    color: var(--color-brand-textLight);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+/* Bulletproof marquee animation in pure CSS */
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Custom chevron interlocking arrow shapes for desktop flow */
+@media (min-width: 768px) {
+  .arrow-step-0 {
+    clip-path: polygon(0% 0%, 93% 0%, 100% 50%, 93% 100%, 0% 100%);
+    padding-right: 2.25rem !important;
+  }
+  .arrow-step-1 {
+    clip-path: polygon(0% 0%, 93% 0%, 100% 50%, 93% 100%, 0% 100%, 7% 50%);
+    padding-left: 2.25rem !important;
+    padding-right: 2.25rem !important;
+    margin-left: -1rem !important;
+  }
+  .arrow-step-2 {
+    clip-path: polygon(0% 0%, 93% 0%, 100% 50%, 93% 100%, 0% 100%, 7% 50%);
+    padding-left: 2.25rem !important;
+    padding-right: 2.25rem !important;
+    margin-left: -1rem !important;
+  }
+  .arrow-step-3 {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 7% 50%);
+    padding-left: 2.25rem !important;
+    margin-left: -1rem !important;
+  }
+}
+
+/* Glassmorphism custom classes */
+.glass {
+  background: rgba(20, 20, 20, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-gold {
+  background: rgba(197, 168, 128, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 168, 128, 0.15);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #f5e4cd 0%, #c5a880 50%, #9b7f58 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-gold {
+  background: linear-gradient(135deg, #c5a880 0%, #9b7f58 100%);
+}
+
+.border-gold-gradient {
+  border-image: linear-gradient(to right, #c5a880, #9b7f58) 1;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
