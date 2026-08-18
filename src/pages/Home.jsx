@@ -1,10 +1,38 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaArrowRight, FaMapMarkerAlt, FaQrcode, FaTruck, FaCheckCircle, FaClock, FaShieldAlt, FaWarehouse, FaBoxOpen, FaUserTie, FaPhoneAlt } from 'react-icons/fa';
+import { FaArrowRight, FaMapMarkerAlt, FaQrcode, FaTruck, FaCheckCircle, FaClock, FaShieldAlt, FaWarehouse, FaBoxOpen, FaUserTie, FaPhoneAlt, FaPlus, FaMinus } from 'react-icons/fa';
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [activeFaq, setActiveFaq] = useState(null);
   const slides = ['/hero1.jpeg', '/hero.jpg', '/hero3.jpeg'];
+
+  const faqs = [
+    {
+      question: "How does the instant AI quote and video survey work?",
+      answer: "Our system allows you to estimate your costs instantly online. For a precise and guaranteed quote, you can book a 5-minute video survey. Using your mobile camera, our computer-vision models automatically analyze the volume, size, and packaging requirements of your items to generate a fixed-price quote with zero hidden fees."
+    },
+    {
+      question: "Is Next Gen Relocation fully insured?",
+      answer: "Yes, absolutely. We carry a gold-standard £10M goods-in-transit and public liability insurance policy. Every single item is tracked, cataloged, and covered from the moment we start packing until the final handover at your new property."
+    },
+    {
+      question: "Can I track my moving crew and vehicle in real-time?",
+      answer: "Yes. Once your relocation is confirmed, you will receive a secure, temporary tracking link. You can monitor the exact GPS coordinates of our vehicle, view live check-ins as barcodes are scanned, and call your dedicated concierge team directly from the digital console."
+    },
+    {
+      question: "What packing options do you offer?",
+      answer: "We offer complete White-Glove packing services. Our team uses custom-made wooden crates for high-value art, specialized padded cases for televisions and electronics, and acid-free tissue paper for delicate wardrobes. You can also opt for self-packing or partial packing where we handle only fragile items."
+    },
+    {
+      question: "What happens if there are delays on the moving day?",
+      answer: "We offer a guaranteed fixed-price service, meaning we do not charge for hourly overruns or delays caused by traffic or key handovers. Our team works closely with you to adjust the schedule dynamically, keeping you updated in real-time via the client dashboard."
+    }
+  ];
+
+  const toggleFaq = (index) => {
+    setActiveFaq(activeFaq === index ? null : index);
+  };
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -428,6 +456,89 @@ export default function Home() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="max-w-7xl mx-auto px-6 md:px-10 mt-24 space-y-12">
+        <div className="text-center max-w-2xl mx-auto space-y-4">
+          <span className="text-[10px] text-brand-gold uppercase tracking-[0.25em] font-semibold block">
+            Questions & Answers
+          </span>
+          <h2 className="text-3xl md:text-4xl font-serif text-white font-semibold">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-xs text-brand-textMuted">
+            Everything you need to know about our next-generation premium relocation service.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 items-start">
+          {/* Left Column */}
+          <div className="space-y-6">
+            {faqs.filter((_, idx) => idx % 2 === 0).map((faq, idx) => {
+              const actualIndex = idx * 2;
+              const isOpen = activeFaq === actualIndex;
+              return (
+                <div 
+                  key={actualIndex}
+                  className="glass rounded-xl overflow-hidden border border-white/5 transition-all duration-300"
+                >
+                  <button
+                    onClick={() => toggleFaq(actualIndex)}
+                    className="w-full py-5 px-6 flex justify-between items-center text-left text-white font-medium hover:bg-white/5 transition-colors duration-250 cursor-pointer"
+                  >
+                    <span className="text-sm md:text-base pr-4">{faq.question}</span>
+                    <span className="text-brand-gold shrink-0">
+                      {isOpen ? <FaMinus size={14} /> : <FaPlus size={14} />}
+                    </span>
+                  </button>
+                  <div 
+                    className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                      isOpen ? 'max-h-60 opacity-100 border-t border-white/5' : 'max-h-0 opacity-0 pointer-events-none'
+                    }`}
+                  >
+                    <p className="p-6 text-xs md:text-sm text-brand-textMuted leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Right Column */}
+          <div className="space-y-6">
+            {faqs.filter((_, idx) => idx % 2 !== 0).map((faq, idx) => {
+              const actualIndex = idx * 2 + 1;
+              const isOpen = activeFaq === actualIndex;
+              return (
+                <div 
+                  key={actualIndex}
+                  className="glass rounded-xl overflow-hidden border border-white/5 transition-all duration-300"
+                >
+                  <button
+                    onClick={() => toggleFaq(actualIndex)}
+                    className="w-full py-5 px-6 flex justify-between items-center text-left text-white font-medium hover:bg-white/5 transition-colors duration-250 cursor-pointer"
+                  >
+                    <span className="text-sm md:text-base pr-4">{faq.question}</span>
+                    <span className="text-brand-gold shrink-0">
+                      {isOpen ? <FaMinus size={14} /> : <FaPlus size={14} />}
+                    </span>
+                  </button>
+                  <div 
+                    className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                      isOpen ? 'max-h-60 opacity-100 border-t border-white/5' : 'max-h-0 opacity-0 pointer-events-none'
+                    }`}
+                  >
+                    <p className="p-6 text-xs md:text-sm text-brand-textMuted leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
